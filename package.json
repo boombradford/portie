@@ -1,0 +1,37 @@
+{
+  "name": "rolescout",
+  "version": "1.0.0",
+  "description": "AI job hunt copilot for finding and applying to high-fit applied AI roles.",
+  "main": "index.js",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "api": "node server/index.js",
+    "start": "npm run build && npm run api",
+    "gather": "node server/jobs/gather.js",
+    "dev:all": "concurrently -k -n api,web -c teal,blue \"npm run api\" \"npm run dev\"",
+    "build": "node scripts/build.mjs",
+    "build:vite": "vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.23",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "concurrently": "^9.2.1",
+    "esbuild": "^0.21.5",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21"
+  }
+}
